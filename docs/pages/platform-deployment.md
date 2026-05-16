@@ -661,6 +661,21 @@ The following environment variables can be used to configure Archestra Platform.
   - Highly recommended for production.
   - If users access the platform via a LAN IP (e.g., `http://192.168.1.5:3000`), set this to that URL
 
+- **`ARCHESTRA_MAINTENANCE_MODE_MESSAGE`** - Shows a full-screen maintenance mode page and blocks normal app access while the value is set.
+  - Default: unset
+  - Example: `Archestra is temporarily unavailable for maintenance. Please check back shortly.`
+  - Use this during database maintenance, upgrades, or other planned deployment windows.
+
+- **`ARCHESTRA_SITE_ANNOUNCEMENT_MARKDOWN`** - Shows a thin site-wide announcement banner at the top of the main app area. Basic Markdown links are supported.
+  - Default: unset
+  - Example: `Scheduled maintenance starts at 22:00 UTC. [Status](https://status.example.com)`
+  - The banner is not shown on browser-preview or maintenance-mode pages.
+
+- **`ARCHESTRA_SITE_ANNOUNCEMENT_EXPIRES_AT`** - Optional ISO 8601 timestamp that hides `ARCHESTRA_SITE_ANNOUNCEMENT_MARKDOWN` after the specified time.
+  - Default: unset
+  - Example: `2026-01-31T23:59:59Z`
+  - If omitted, the announcement remains visible until the markdown value is removed.
+
 - **`ARCHESTRA_MCP_SANDBOX_DOMAIN`** - Wildcard domain for MCP App sandbox isolation. Gives each MCP server a unique subdomain origin, enabling localStorage, CORS, and OAuth for MCP Apps. Not needed for local development (automatic localhost swap provides isolation).
   - Example: `mcp.example.com`
   - Requires wildcard DNS (`*.mcp.example.com`) and wildcard TLS certificate pointing to the backend

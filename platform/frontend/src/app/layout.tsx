@@ -159,6 +159,12 @@ export const metadata: Metadata = {
   description: DEFAULT_APP_DESCRIPTION,
 };
 
+const deploymentNotices = {
+  maintenanceModeMessage: process.env.ARCHESTRA_MAINTENANCE_MODE_MESSAGE,
+  siteAnnouncementMarkdown: process.env.ARCHESTRA_SITE_ANNOUNCEMENT_MARKDOWN,
+  siteAnnouncementExpiresAt: process.env.ARCHESTRA_SITE_ANNOUNCEMENT_EXPIRES_AT,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -189,7 +195,7 @@ export default function RootLayout({
                   <DynamicHead />
                   <WithAuthCheck>
                     <WebsocketInitializer />
-                    <AppShell>
+                    <AppShell deploymentNotices={deploymentNotices}>
                       <WithPagePermissions>{children}</WithPagePermissions>
                     </AppShell>
                   </WithAuthCheck>

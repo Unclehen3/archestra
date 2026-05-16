@@ -9,6 +9,12 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
 import { Version } from "@/components/version";
 import { useHasPermissions } from "@/lib/auth/auth.query";
+import {
+  DeploymentNotices,
+  type DeploymentNoticesConfig,
+  getMaintenanceModeMessage,
+  MaintenanceMode,
+} from "./deployment-notices";
 import { AppSidebar } from "./sidebar";
 
 const SIDEBAR_COLLAPSED_PERMISSION: Permissions = {
@@ -17,14 +23,25 @@ const SIDEBAR_COLLAPSED_PERMISSION: Permissions = {
 
 interface AppShellProps {
   children: React.ReactNode;
+  deploymentNotices?: DeploymentNoticesConfig;
 }
 
-export function AppShell({ children }: AppShellProps) {
+export function AppShell({ children, deploymentNotices = {} }: AppShellProps) {
   const pathname = usePathname();
   const isBrowserPreview = pathname.startsWith("/chat/browser-preview/");
   const isAuthPage = pathname.startsWith("/auth/");
+  const maintenanceMessage = getMaintenanceModeMessage(deploymentNotices);
   const { data: shouldCollapse, isSuccess: permissionLoaded } =
     useHasPermissions(SIDEBAR_COLLAPSED_PERMISSION);
+
+  if (maintenanceMessage) {
+    return (
+      <>
+        <MaintenanceMode message={maintenanceMessage} />
+        <Toaster />
+      </>
+    );
+  }
 
   // Browser preview mode: render children directly without sidebar/header/version
   if (isBrowserPreview) {
@@ -54,6 +71,7 @@ export function AppShell({ children }: AppShellProps) {
     return (
       <main className="h-screen w-full flex flex-col bg-background min-w-0 relative">
         <div className="flex-1 min-w-0 flex flex-col">
+          <DeploymentNotices config={deploymentNotices} />
           <div className="flex-1 flex flex-col">{children}</div>
         </div>
         <Toaster />
@@ -72,6 +90,7 @@ export function AppShell({ children }: AppShellProps) {
           <div id="mobile-header-actions" className="flex items-center gap-2" />
         </header>
         <div className="flex-1 min-w-0 flex flex-col">
+          <DeploymentNotices config={deploymentNotices} />
           <div className="flex-1 flex flex-col">{children}</div>
           <Version />
         </div>
